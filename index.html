@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Trying Not To Fall For You</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: radial-gradient(circle at top, #0f1325, #000);
+  color: #fff;
+  overflow-x: hidden;
+}
+
+section {
+  min-height: 100vh;
+  padding: 80px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+h1, h2 {
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+p {
+  max-width: 750px;
+  line-height: 1.9;
+  opacity: 0.9;
+  margin-bottom: 20px;
+}
+
+button {
+  padding: 14px 34px;
+  border-radius: 40px;
+  border: none;
+  font-size: 1rem;
+  cursor: pointer;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  color: #000;
+  transition: transform 0.25s ease;
+}
+
+button:hover {
+  transform: scale(1.08);
+}
+
+.hidden { display: none; }
+
+/* START OVERLAY */
+#startOverlay {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle, #0b0e1f, #000);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  transition: opacity 1s ease;
+}
+
+.start-card {
+  text-align: center;
+  animation: floatIn 1.2s ease;
+}
+
+.start-card p {
+  font-size: 1.2rem;
+  margin-bottom: 25px;
+}
+
+/* FALLING PETALS & BLUE LIGHTS */
+.petal, .blue {
+  position: fixed;
+  top: -10%;
+  pointer-events: none;
+  opacity: 0.8;
+  animation: fall linear infinite;
+}
+
+.petal {
+  width: 14px;
+  height: 14px;
+  background: radial-gradient(circle, #ffb6c1, #ff7aa2);
+  border-radius: 50%;
+}
+
+.blue {
+  width: 6px;
+  height: 6px;
+  background: rgba(120,180,255,0.9);
+  border-radius: 50%;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(120vh) translateX(60px);
+    opacity: 0;
+  }
+}
+
+/* SONG EXPERIENCE */
+#songExperience {
+  position: relative;
+}
+
+#complimentBox {
+  font-size: 1.1rem;
+  margin-top: 30px;
+  min-height: 70px;
+  opacity: 0.95;
+  animation: fadeText 6s ease infinite;
+}
+
+@keyframes fadeText {
+  0% { opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes floatIn {
+  from { opacity:0; transform: translateY(20px); }
+  to { opacity:1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- START -->
+<div id="startOverlay">
+  <div class="start-card">
+    <p>this is better with sound on ♡</p>
+    <button onclick="startExperience()">tap to begin</button>
+  </div>
+</div>
+
+<audio id="bgMusic">
+  <source src="fall-in-love-with-you.mp3" type="audio/mpeg">
+</audio>
+
+<section>
+  <h1>trying not to fall for you…</h1>
+  <p>
+    error 404: emotional distance not found.  
+    I tried to keep this simple.  
+    But you don’t exist in simple ways.
+  </p>
+  <button onclick="showSection('songExperience')">continue</button>
+</section>
+
+<!-- SONG EXPERIENCE -->
+<section id="songExperience" class="hidden">
+  <h2>this part lasts a while</h2>
+  <p>
+    just stay here for a bit.  
+    let the song play.  
+    let the feelings breathe.
+  </p>
+
+  <div id="complimentBox"></div>
+
+  <button id="continueBtn" class="hidden" onclick="showSection('finalSection')">
+    keep going
+  </button>
+</section>
+
+<!-- FINAL -->
+<section id="finalSection" class="hidden">
+  <h2>one last truth</h2>
+  <p>
+    I really wish I could be right next to you —  
+    not texting, not imagining —  
+    just seeing that smile live.  
+    I miss you more than I know how to say.
+  </p>
+  <p>
+    I like you.  
+    Softly.  
+    Deeply.  
+    Honestly.
+  </p>
+</section>
+
+<script>
+const music = document.getElementById("bgMusic");
+const overlay = document.getElementById("startOverlay");
+const complimentBox = document.getElementById("complimentBox");
+const continueBtn = document.getElementById("continueBtn");
+
+const compliments = [
+  "you have a smile that makes moments feel safe",
+  "I love your eyes — they feel like honesty",
+  "you exist in a way that feels rare",
+  "you make silence feel warm",
+  "you’re beautiful in ways you don’t notice yet",
+  "I like you… more than I planned to",
+  "you feel like a soft place to land",
+  "you’re the kind of person poems try to describe"
+];
+
+let complimentIndex = 0;
+
+function startExperience() {
+  music.play();
+  overlay.style.opacity = "0";
+  setTimeout(() => overlay.style.display = "none", 1000);
+
+  setInterval(() => {
+    createFalling("petal");
+    createFalling("blue");
+  }, 400);
+}
+
+function showSection(id) {
+  document.querySelectorAll("section").forEach(s => s.classList.add("hidden"));
+  document.getElementById(id).classList.remove("hidden");
+
+  if (id === "songExperience") {
+    startCompliments();
+    setTimeout(() => {
+      continueBtn.classList.remove("hidden");
+    }, 105000); // ~1:45 into song
+  }
+}
+
+function startCompliments() {
+  complimentBox.innerText = compliments[0];
+  setInterval(() => {
+    complimentIndex = (complimentIndex + 1) % compliments.length;
+    complimentBox.innerText = compliments[complimentIndex];
+  }, 6000);
+}
+
+function createFalling(type) {
+  const el = document.createElement("div");
+  el.className = type;
+  el.style.left = Math.random() * 100 + "vw";
+  el.style.animationDuration = (5 + Math.random() * 5) + "s";
+  document.body.appendChild(el);
+
+  setTimeout(() => el.remove(), 10000);
+}
+</script>
+
+</body>
+</html>
